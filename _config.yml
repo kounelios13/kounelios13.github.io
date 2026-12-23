@@ -10,9 +10,9 @@ author:
   email: "pkounelios@gmail.com"
   twitter: "kounelios13"
   github: "kounelios13"
-  linkedin: "manoskounelakis"
+  linkedin: "manos-kounelakis-179a60151"
   avatar: "/images/avatar.svg"
-  available: true
+  available: false
 
 # Build settings
 markdown: kramdown
