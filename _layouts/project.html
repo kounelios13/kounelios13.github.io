@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="project-detail">
+  <header class="project-header">
+    <h1 class="project-title">{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="project-description">{{ page.description }}</p>
+    {% endif %}
+    {% if page.tech %}
+      <p class="tech-stack">{{ page.tech | join: ", " }}</p>
+    {% endif %}
+    <div class="project-links">
+      {% if page.github %}
+        <a href="{{ page.github }}" target="_blank" rel="noopener">View Code</a>
+      {% endif %}
+      {% if page.demo %}
+        <a href="{{ page.demo }}" target="_blank" rel="noopener">Live Demo</a>
+      {% endif %}
+      {% if page.url %}
+        <a href="{{ page.url }}" target="_blank" rel="noopener">Website</a>
+      {% endif %}
+    </div>
+  </header>
+  <div class="project-content">
+    {{ content }}
+  </div>
+</article>
