@@ -1,19 +1,17 @@
 ---
-title: "Portfolio Site"
-description: "A fast, accessible personal site built with Jekyll and GitHub Pages."
-tech: [Jekyll, SCSS, GitHub Pages]
+title: "This site"
+description: "A portfolio and blog in plain Jekyll, built by GitHub Pages on every push."
+icon: /images/projects/portfolio-site.svg
+platform: "GitHub Pages"
+tech: [Jekyll, Liquid, SCSS]
 github: "https://github.com/kounelios13/kounelios13.github.io"
-demo: "https://kounelios13.github.io"
-featured: true
+featured: false
+order: 8
 ---
 
-This site demonstrates a complete portfolio + blog setup using Jekyll on GitHub Pages.
+Every page here is a Markdown file. There is no build pipeline to maintain, no analytics and no third-party request: the font, the audio and the images are all served from this domain.
 
-Features include:
-- Dark mode support
-- Syntax highlighting for code blocks
-- RSS feed generation
-- SEO tags and Open Graph metadata
-- Pagination for blog posts
-- Responsive design
-- Project portfolio with filtering
+- Light and dark themes that follow your system setting.
+- Projects and posts link to each other from one line of front matter.
+- An [RSS feed](/feed.xml), a sitemap and social previews.
+- Works without JavaScript. The only script moves the playhead on the sound player.
