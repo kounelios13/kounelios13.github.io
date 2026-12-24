@@ -1,33 +1,14 @@
 ---
-layout: page
+layout: default
 title: "Projects"
-subtitle: "Things I've built"
+description: "Apps, extensions, libraries and one upstream contribution. Each page links to the source and a longer write-up."
 permalink: /projects/
 ---
-
-<div class="projects-grid">
-  {% for project in site.projects %}
-    <article class="project-card">
-      <h3>{{ project.title }}</h3>
-      <p>{{ project.description }}</p>
-      {% if project.tech %}
-        <p class="tech-stack">{{ project.tech | join: ", " }}</p>
-      {% endif %}
-      <div class="links">
-        {% if project.github %}
-          <a href="{{ project.github }}" target="_blank" rel="noopener">Code</a>
-        {% endif %}
-        {% if project.demo %}
-          <a href="{{ project.demo }}" target="_blank" rel="noopener">Live Demo</a>
-        {% endif %}
-        {% if project.url %}
-          <a href="{{ project.url }}" target="_blank" rel="noopener">Website</a>
-        {% endif %}
-      </div>
-    </article>
-  {% endfor %}
+<div class="wrapper">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.description | smartify }}</p>
+  </header>
+  {% assign all = site.projects | sort: "order" %}
+  {% include project-list.html projects=all heading="h2" %}
 </div>
-
-{% if site.projects.size == 0 %}
-  <p style="text-align: center; color: #666;">No projects yet. Create markdown files in <code>_projects/</code> to add them.</p>
-{% endif %}

@@ -1,40 +1,35 @@
 ---
 layout: default
 ---
-<article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%B %d, %Y" }}
-      </time>
-      {% if page.author %}
-        <span class="post-author"> by {{ page.author }}</span>
-      {% endif %}
-      {% if page.tags %}
-        <div class="post-tags">
-          {% for tag in page.tags %}
-            <span class="tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 220 | plus: 1 %}
+<article class="wrapper post">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>,
+      {{ minutes }} min read
+    </p>
   </header>
-  <div class="post-content">
-    {{ content }}
+  <div class="prose">
+    {{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}
   </div>
-  {% if page.previous or page.next %}
-    <nav class="post-navigation">
-      {% if page.previous %}
-        <a href="{{ page.previous.url }}" class="prev-post">
-          ← {{ page.previous.title }}
+  <footer class="post-footer">
+    {% if page.project %}
+      {% assign related = site.projects | where: "slug", page.project | first %}
+      {% if related %}
+        <a class="related-project" href="{{ related.url | relative_url }}">
+          <img src="{{ related.icon | relative_url }}" alt="" width="56" height="56" loading="lazy">
+          <span><strong>{{ related.title }}</strong> {{ related.description | smartify }}</span>
         </a>
       {% endif %}
-      {% if page.next %}
-        <a href="{{ page.next.url }}" class="next-post">
-          {{ page.next.title }} →
-        </a>
-      {% endif %}
-    </nav>
-  {% endif %}
+    {% endif %}
+    {% if page.tags.size > 0 %}<p class="post-tags">Filed under {{ page.tags | join: ", " }}</p>{% endif %}
+    {% if page.previous or page.next %}
+      <nav class="post-navigation" aria-label="More posts">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev"><span>Older</span> {{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next"><span>Newer</span> {{ page.next.title }}</a>{% endif %}
+      </nav>
+    {% endif %}
+  </footer>
 </article>

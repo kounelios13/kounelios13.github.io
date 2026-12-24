@@ -1,0 +1,11 @@
+<figure class="signal" data-signal>
+  <div class="signal-frame">
+    {% include signal.svg %}
+    <span class="signal-playhead" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <button type="button" class="signal-play" data-signal-play hidden>Play the sound</button>
+    <audio data-signal-audio preload="none" controls src="{{ '/assets/audio/hello-acoustic-modem.mp3' | relative_url }}"></audio>
+    <span>{{ include.caption }}</span>
+  </figcaption>
+</figure>

@@ -4,6 +4,7 @@ title: "Parsing C# Classes Without Runtime Reflection: Inside ClassReflectionKit
 date: 2026-12-16 10:00:00 +0200
 author: "Manos Kounelakis"
 description: "How ClassReflectionKit uses Roslyn's C# syntax parser in .NET 8 to turn raw C# source files into inspectable, transformable class models without compiling or loading assemblies."
+project: classreflectionkit
 tags: [csharp, dotnet, roslyn, code-generation, nuget]
 ---
 

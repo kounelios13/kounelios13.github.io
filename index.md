@@ -1,65 +1,25 @@
 ---
 layout: default
-title: "Manos Kounelakis"
-description: "Software Engineer | Writer | Creator"
 ---
-
-<div class="hero">
-  <h1>Hi, I'm {{ site.author.name }}</h1>
-  <p class="tagline">{{ site.description }}</p>
-  <a href="{{ '/projects/' | relative_url }}" class="cta">View My Work</a>
-</div>
-
 <div class="wrapper">
-  <section class="recent-posts">
-    <h2>Latest Writing</h2>
-    {% if site.posts.size > 0 %}
-      <ul class="post-list">
-        {% for post in site.posts limit:3 %}
-          <li class="post-list-item">
-            <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">
-              {{ post.date | date: "%B %d, %Y" }}
-            </time>
-            <h3 class="post-list-title">
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </h3>
-            {% if post.excerpt %}
-              <p class="post-list-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-      <p style="text-align: center;"><a href="{{ '/blog/' | relative_url }}">View all posts →</a></p>
-    {% else %}
-      <p>No posts yet. Check back soon!</p>
-    {% endif %}
+  <section class="hero">
+    <h1>I build tools that keep working when the network doesn’t.</h1>
+    <p class="lede">I’m Manos Kounelakis, a senior software engineer in Greece. Lately that has meant a PDF app that can’t go online, a browser extension that replays an API with no backend, and a modem that sends files as sound.</p>
   </section>
 
-  <section class="featured-projects">
-    <h2>Featured Projects</h2>
-    {% assign featured = site.projects | where: "featured", true | slice: 0, 3 %}
-    {% if featured.size > 0 %}
-      <div class="projects-grid">
-        {% for project in featured %}
-          <article class="project-card">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.description }}</p>
-            {% if project.tech %}
-              <p class="tech-stack">{{ project.tech | join: ", " }}</p>
-            {% endif %}
-            <div class="links">
-              {% if project.github %}
-                <a href="{{ project.github }}" target="_blank" rel="noopener">Code</a>
-              {% endif %}
-              {% if project.demo %}
-                <a href="{{ project.demo }}" target="_blank" rel="noopener">Demo</a>
-              {% endif %}
-            </div>
-          </article>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p>Add projects to <code>_projects/</code> with <code>featured: true</code> to show them here.</p>
-    {% endif %}
+  {% include signal-player.html caption="“Hi, I’m Manos. This page can talk.” as sent by my acoustic modem. The diagonal is the chirp a receiver locks onto; the dashes are data, six tones at a time." %}
+
+  <section class="home-section" aria-labelledby="home-projects">
+    <h2 id="home-projects">Projects</h2>
+    {% assign featured = site.projects | where: "featured", true | sort: "order" %}
+    {% include project-list.html projects=featured %}
+    <p class="more"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-writing">
+    <h2 id="home-writing">Writing</h2>
+    {% assign recent = site.posts | slice: 0, 5 %}
+    {% include post-list.html posts=recent %}
+    <p class="more"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
   </section>
 </div>

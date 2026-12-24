@@ -1,44 +1,16 @@
-# GitHub Pages Portfolio + Blog
+# kounelios13.github.io
 
-A minimal, ready-to-deploy Jekyll site for a personal portfolio and blog, hosted free on GitHub Pages.
-
-## Features
-
-- **Portfolio pages**: Home, About, Projects, Contact
-- **Blog**: Markdown posts with front matter, tags, pagination, RSS
-- **Projects collection**: Showcase work with tech stack, links, featured items
-- **SEO-ready**: Open Graph, Twitter Cards, JSON-LD via `jekyll-seo-tag`
-- **Syntax highlighting**: GitHub-style code blocks with Rouge
-- **Responsive design**: Mobile-first SCSS, dark mode support
-- **Zero build config**: GitHub Pages builds Jekyll natively on push
+Portfolio and blog of Manos Kounelakis. Plain Jekyll, built by GitHub Pages on every push to `main`.
 
 ## Quick Start
 
-### 1. Create Your Repository
-
-Name it `yourusername.github.io` (replace with your GitHub username).
-
-### 2. Clone This Template
-
-```bash
-git clone https://github.com/yourusername/yourusername.github.io.git
-cd yourusername.github.io
-```
-
-### 3. Customize Configuration
-
-Edit `_config.yml` with your information:
-- `title`, `description`, `url`
-- `author` details (name, email, social handles)
-- Replace `avatar` with your image in `images/`
-
-### 4. Install Dependencies (for local preview)
+### Install dependencies
 
 ```bash
 bundle install
 ```
 
-### 5. Run Locally
+### Run locally
 
 ```bash
 bundle exec jekyll serve --livereload
@@ -46,17 +18,9 @@ bundle exec jekyll serve --livereload
 
 Visit `http://localhost:4000`
 
-### 6. Deploy
+### Deploy
 
-```bash
-git add .
-git commit -m "Initial portfolio setup"
-git push origin main
-```
-
-Then enable GitHub Pages in **Settings → Pages → Deploy from branch: `main`**.
-
-Your site will be live at `https://yourusername.github.io` within 1-2 minutes.
+Merge to `main`. GitHub Pages builds and publishes the site.
 
 ## Project Structure
 
@@ -70,7 +34,11 @@ Your site will be live at `https://yourusername.github.io` within 1-2 minutes.
 ├── _includes/            # Reusable snippets
 │   ├── head.html
 │   ├── header.html
-│   └── footer.html
+│   ├── footer.html
+│   ├── project-list.html # Rows on the home and projects pages
+│   ├── post-list.html    # Rows on the home and writing pages
+│   ├── signal-player.html # Spectrogram with play button
+│   └── signal.svg        # Drawn from the audio in assets/audio
 ├── _posts/               # Blog posts (YYYY-MM-DD-title.md)
 ├── _projects/            # Project portfolio items
 ├── _sass/                # SCSS partials
@@ -79,13 +47,15 @@ Your site will be live at `https://yourusername.github.io` within 1-2 minutes.
 │   └── _syntax-highlighting.scss
 ├── assets/
 │   ├── css/main.scss     # Main stylesheet
-│   └── js/main.js        # Optional JavaScript
+│   ├── js/main.js        # Sound player only
+│   ├── fonts/            # Schibsted Grotesk (SIL OFL)
+│   └── audio/
 ├── images/               # Static images (avatar, etc.)
 ├── index.md              # Homepage
 ├── about.md              # About page
 ├── projects.md           # Projects index
 ├── contact.md            # Contact page
-├── blog.md               # Blog index with pagination
+├── blog.md               # Writing index
 ├── Gemfile               # Ruby dependencies
 └── .gitignore
 ```
@@ -102,7 +72,8 @@ layout: post
 title: "Post Title"
 date: 2026-12-23 10:00:00 +0200
 author: "Your Name"
-description: "One-sentence summary"
+description: "One-sentence summary"  # shown in lists
+project: project-slug                 # optional, links to _projects/project-slug.md
 tags: [tag1, tag2]
 ---
 
@@ -117,16 +88,22 @@ Create `_projects/project-slug.md`:
 ---
 title: "Project Name"
 description: "Short description for cards"
+icon: /images/projects/project-slug.svg
+platform: "Where it runs"
 tech: [React, TypeScript, Node.js]
 github: "https://github.com/user/repo"
-demo: "https://demo.url"
+demo: "https://demo.url"              # optional
+links:                                # optional
+  - label: "Documentation"
+    url: "https://docs.url"
 featured: true
+order: 1
 ---
 
 Longer description...
 ```
 
-Set `featured: true` to show on the homepage.
+Set `featured: true` to show it on the home page. `order` sets the position. Don't name a field `url`: Jekyll already uses it for the page's own address.
 
 ## Local Development
 
@@ -140,31 +117,12 @@ Set `featured: true` to show on the homepage.
 
 ## Customization
 
-### Styling
+- **Colours and font:** the custom properties at the top of `_sass/_base.scss`. Dark mode overrides the same names.
+- **Navigation:** the `nav` list in `_includes/header.html`.
 
-Edit `_sass/_base.scss` for colors, fonts, spacing:
-```scss
-$primary-color: #2c3e50;
-$accent-color: #3498db;
-$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-```
+## Plugins
 
-### Dark Mode
-
-Already included in `_sass/_layout.scss` — respects `prefers-color-scheme`.
-
-### Navigation
-
-Edit `_includes/header.html` to change menu items.
-
-## Plugins Used
-
-- `jekyll-feed` — RSS feed at `/feed.xml`
-- `jekyll-sitemap` — Sitemap at `/sitemap.xml`
-- `jekyll-seo-tag` — SEO meta tags
-- `jekyll-paginate-v2` — Blog pagination
-
-All are in the GitHub Pages whitelist — no extra config needed.
+`jekyll-feed`, `jekyll-sitemap` and `jekyll-seo-tag`. GitHub Pages silently skips plugins that aren't on [its list](https://pages.github.com/versions/), so check there before adding one, and preview with `bundle exec jekyll build --safe`.
 
 ## License
 
@@ -172,4 +130,4 @@ MIT — Feel free to use this as a starting point for your own site.
 
 ## Credits
 
-Based on the [GitHub Pages Portfolio Guide](https://github.com/kounelios13/github-pages-portfolio-guide) (CARM-9).
+Based on the [GitHub Pages portfolio guide](github-pages-portfolio-guide.md).

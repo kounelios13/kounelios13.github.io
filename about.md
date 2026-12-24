@@ -1,33 +1,27 @@
 ---
 layout: page
 title: "About"
-subtitle: "Get to know me"
+description: "Manos Kounelakis is a senior software engineer in Greece who works on web development, open source and technical writing."
 permalink: /about/
 ---
 
-## About Me
+I'm a senior software engineer in Greece. I like building clean, maintainable systems, and I write about how they work.
 
-Software engineer passionate about building clean, maintainable systems and sharing knowledge through writing.
+My recent projects range from Android to desktop Linux to browser extensions, but they share a habit: they do their work on your own machine. The [PDF app](/projects/offline-pdf-toolbox/) has no internet permission, the [API recorder](/projects/api-recorder/) replaces a missing backend, and the [acoustic modem](/projects/acoustic-modem/) doesn't need a network at all.
 
-### Background
+I also contribute to projects I use, such as [Orchard](/projects/orchard-connect/), an open-source music player.
 
-- **Current Role:** Software Engineer
-- **Location:** Greece
-- **Focus:** Web development, open source, technical writing
+## What I work with
 
-### Skills
+- **Languages:** JavaScript, TypeScript, Python, C#, Kotlin, Dart, Go, Rust
+- **Frameworks:** Angular, React, Next.js, Node.js, .NET, Flutter, Django
+- **Tools:** Git, Docker, Kubernetes, AWS, CI/CD
 
-**Languages:** JavaScript, TypeScript, Python, Go, Rust
-**Frameworks:** React, Next.js, Node.js, Django
-**Tools:** Git, Docker, Kubernetes, AWS, CI/CD
-
-### Values
+## What I care about
 
 - Clean, maintainable code
 - Open source contribution
 - Continuous learning
 - Developer experience
 
----
-
-*Last updated: {{ site.time | date: "%B %Y" }}*
+Want to talk about any of it? [Get in touch](/contact/).

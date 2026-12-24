@@ -1,4 +1,9 @@
-# GitHub Pages Personal Portfolio & Blog — Complete Setup Guide
+---
+layout: page
+title: "GitHub Pages portfolio and blog: complete setup guide"
+description: "Set up a personal portfolio and blog on GitHub Pages with Jekyll, from an empty repository to a custom domain."
+---
+<!-- {% raw %} -->
 
 ## Overview
 
@@ -120,22 +125,11 @@ collections:
     output: true
     permalink: /projects/:title/
 
-# Pagination
-pagination:
-  enabled: true
-  per_page: 10
-  permalink: /page/:num/
-  title: ":title - Page :num"
-  limit: 0
-  sort_field: "date"
-  sort_reverse: true
-
 # Plugins (GitHub Pages whitelist)
 plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-paginate-v2
 
 # Exclude from build
 exclude:
@@ -158,7 +152,7 @@ defaults:
     values:
       layout: "page"
   - scope:
-      path: "projects"
+      path: ""
       type: "projects"
     values:
       layout: "project"
@@ -170,7 +164,6 @@ defaults:
 source "https://rubygems.org"
 
 gem "github-pages", group: :jekyll_plugins
-gem "jekyll-paginate-v2"
 gem "webrick"  # Required for Ruby 3+
 
 group :development do
@@ -750,78 +743,30 @@ I'm always open to discussing new projects, creative ideas, or opportunities to 
 *I try to respond within 48 hours. If you don't hear back, feel free to follow up!*
 ```
 
-### 7.5 `blog.md` — Blog Index with Pagination
+### 7.5 `blog.md` — Blog Index
 
-```markdown
+GitHub Pages only runs [a fixed list of plugins](https://pages.github.com/versions/) and skips anything else without a warning. `jekyll-paginate-v2` is not on it, so list the posts directly:
+
+````html
 ---
 layout: default
 title: "Blog"
-subtitle: "Thoughts on code, design, and life"
 permalink: /blog/
-pagination:
-  enabled: true
-  collection: posts
-  per_page: 10
-  permalink: /blog/page/:num/
-  title: "Blog - Page :num"
 ---
 
 <div class="wrapper">
-  <header class="page-header">
-    <h1 class="page-title">{{ page.title }}</h1>
-    <p class="page-subtitle">{{ page.subtitle }}</p>
-  </header>
-
+  <h1>{{ page.title }}</h1>
   <ul class="post-list">
-    {% for post in paginator.posts %}
+    {% for post in site.posts %}
       <li class="post-list-item">
-        <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">
-          {{ post.date | date: "%B %d, %Y" }}
-        </time>
-        <h3 class="post-list-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h3>
-        {% if post.excerpt %}
-          <p class="post-list-excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
-        {% endif %}
-        {% if post.tags %}
-          <div class="post-tags">
-            {% for tag in post.tags %}
-              <span class="tag">{{ tag }}</span>
-            {% endfor %}
-          </div>
-        {% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.description }}</p>
       </li>
     {% endfor %}
   </ul>
-
-  {% if paginator.total_pages > 1 %}
-    <nav class="pagination" aria-label="Pagination">
-      {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}" class="prev">← Newer</a>
-      {% else %}
-        <span class="prev disabled">← Newer</span>
-      {% endif %}
-
-      {% for page_num in (1..paginator.total_pages) %}
-        {% if page_num == paginator.page %}
-          <span class="current">{{ page_num }}</span>
-        {% elsif page_num == 1 %}
-          <a href="{{ '/blog/' | relative_url }}">{{ page_num }}</a>
-        {% else %}
-          <a href="{{ site.baseurl }}/blog/page/{{ page_num }}/">{{ page_num }}</a>
-        {% endif %}
-      {% endfor %}
-
-      {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}" class="next">Older →</a>
-      {% else %}
-        <span class="next disabled">Older →</span>
-      {% endif %}
-    </nav>
-  {% endif %}
 </div>
-```
+````
 
 ---
 
@@ -1079,7 +1024,8 @@ git push origin main
 | Site not updating | Check Actions tab for build errors; ensure push was to `main` |
 | CSS not loading | Verify `baseurl: ""` in `_config.yml`; check `main.css` path |
 | Posts not showing | Filename must match `YYYY-MM-DD-title.md`; date must be past |
-| Pagination broken | Use `jekyll-paginate-v2` config exactly as shown; `blog.md` needs `pagination:` front matter |
+| Blog page lists no posts | Loop over `site.posts`. `paginator` only exists if a pagination plugin runs, and `jekyll-paginate-v2` does not run on GitHub Pages |
+| Project pages have no styling | In `_config.yml`, the `projects` default needs `path: ""`. The folder is `_projects`, so `path: "projects"` never matches |
 | Local server fails | `bundle exec jekyll doctor`; ensure Ruby ≥ 2.7; delete `Gemfile.lock` and re-run `bundle install` |
 | Custom domain 404 | DNS propagation (up to 24h); verify A records + CNAME; check "Enforce HTTPS" |
 
@@ -1158,3 +1104,5 @@ permalink: /custom-url/
 **Happy publishing!** 🎉
 
 Your portfolio + blog is now a git repo. Write in Markdown, push to GitHub, and your site updates automatically — no build pipelines, no servers, no costs.
+
+<!-- {% endraw %} -->
