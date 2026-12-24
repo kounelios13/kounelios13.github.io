@@ -9,7 +9,7 @@ links:
   - label: "Read the guide"
     url: "/github-pages-portfolio-guide.html"
 featured: false
-order: 10
+order: 9
 ---
 
 The notes this site was first built from, written so someone else can follow them. They cover:
