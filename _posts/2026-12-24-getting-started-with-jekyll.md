@@ -4,9 +4,11 @@ title: "Getting Started with Jekyll on GitHub Pages"
 date: 2026-12-24 14:30:00 +0200
 author: "Manos Kounelakis"
 description: "A step-by-step guide to setting up a Jekyll site on GitHub Pages from scratch."
+project: github-pages-guide
+excerpt_separator: "<!--more-->"
 tags: [jekyll, github-pages, tutorial, static-sites]
 ---
-
+{% raw %}
 ## Why Jekyll?
 
 Jekyll is a static site generator that's perfect for blogs and documentation sites. Combined with GitHub Pages, you get free hosting with automatic builds on every push.
@@ -90,3 +92,4 @@ Then enable GitHub Pages in Settings → Pages → Deploy from branch `main`.
 ---
 
 *Happy blogging!* 🎉
+{% endraw %}

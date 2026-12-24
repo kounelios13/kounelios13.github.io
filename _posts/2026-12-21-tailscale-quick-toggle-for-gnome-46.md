@@ -3,36 +3,76 @@ layout: post
 title: "Tailscale Quick Toggle: Controlling Exit Nodes from GNOME 46 Quick Settings"
 date: 2026-12-21 16:00:00 +0200
 author: "Manos Kounelakis"
-description: "A native GNOME Shell 46 extension for switching Tailscale between direct mode, a dedicated exit node, and disconnected right from Quick Settings."
-tags: [gnome, tailscale, linux, javascript, open-source]
+description: "Wrapping a command-line tool in a GNOME Shell extension without freezing the desktop, trusting exit codes too much, or resetting someone's settings."
+project: tailscale-quick-toggle
+tags: [gnome, tailscale, linux, javascript, gjs]
 ---
 
-Switching Tailscale exit nodes from the terminal works fine, but when you toggle between direct connections and a dedicated exit node several times a day on Linux, you want it one click away. [**tailscale-quick-toggle**](https://github.com/kounelios13/tailscale-quick-toggle) brings Tailscale controls straight into **GNOME Shell 46 Quick Settings**.
+Changing a Tailscale exit node from the terminal is fine until you do it several times a day. [Tailscale Quick Toggle](https://github.com/kounelios13/tailscale-quick-toggle) moves it into GNOME 46's Quick Settings, next to Wi-Fi and Bluetooth.
 
-## What It Does
+The menu has three choices: on and direct, on through your exit node, or off. The pill shows which one is active. Behind that is a wrapper around the `tailscale` command, and most of the work went into making the wrapper dependable.
 
-The extension adds a GSConnect-style expandable Quick Settings pill and panel indicator with live status subtitles—such as `Direct (no exit node)`, `Exit node: my-exit-node`, or `Off (disconnected)`.
+## `set`, not `up`
 
-Expanding the menu gives you three clear radio-style actions:
+The command you find first for choosing an exit node is `tailscale up --exit-node=...`. The catch is that `up` with flags treats them as the complete configuration and resets settings you didn't mention.
 
-- **Turn on (direct)** — brings Tailscale up if needed and clears any exit node (`tailscale set --exit-node=`).
-- **Use Dedicated Exit Node** — connects through your configured exit node with your chosen LAN access setting (`--exit-node-allow-lan-access`).
-- **Turn off (disconnect)** — runs `tailscale down` without stopping the underlying `tailscaled` daemon.
+A toggle that quietly changes your other settings would be a bad toggle. So the extension runs a plain `tailscale up` only when you're disconnected, and changes the exit node separately:
 
-If a command fails, the pill shows `Error (open menu)` while preserving the last known connection state, and the full error message is displayed inside the menu and logged to the GNOME Shell journal under `[Tailscale Quick Toggle]`.
+```bash
+tailscale set --exit-node=my-exit-node --exit-node-allow-lan-access=true
+```
 
-## Native GTK 4 / libadwaita Preferences
+`set` touches only what you name. Turning it off uses `tailscale down`, which disconnects but leaves the background service running.
 
-The preferences window (`prefs.js`) is built with GTK 4 and libadwaita and includes:
+## Never block the shell
 
-- **Exit node configuration** with live IP/hostname syntax validation, an explicit **Apply** button, and a one-click **Use detected** suggestion pulled from `tailscale status --json`.
-- **Allow LAN access** and **Auto-connect on login** toggles.
-- **Show in Quick Settings** (which pauses background polling when hidden) and a configurable **status refresh interval** (5–300 seconds).
+GNOME Shell extensions run inside the desktop's own process. A slow synchronous call doesn't freeze your extension, it freezes the whole screen.
 
-## Clean, Dependency-Free Architecture
+Every command therefore goes through an asynchronous `Gio.Subprocess` with a 15-second timeout. If time runs out, the process is stopped and the menu says so. Disabling the extension cancels whatever is still running.
 
-Under the hood, `tailscaleClient.js` wraps the `tailscale` CLI using asynchronous `Gio.Subprocess` calls with per-command timeouts and parses JSON directly in GJS—no `jq` dependency required. The repo also includes GJS unit tests (`tests/tailscaleClient.test.js`) and a `Makefile` for linting, testing, compiling schemas, and packaging.
+Cancellation had a trap in it. In GJS, disconnecting a cancellation handler from inside that same handler deadlocks. The code clears its stored ID and leaves the handler alone:
 
----
+```js
+parentCancelId = this._cancellable.connect(() => {
+    // Never disconnect parentCancelId from inside its own callback (deadlocks in GJS).
+    parentCancelId = 0;
+    cancelled = true;
+    clearTimeoutSource();
+    terminateProcess();
+    cmdCancellable.cancel();
+});
+```
 
-Explore the code or install it on GNOME 46: [kounelios13/tailscale-quick-toggle](https://github.com/kounelios13/tailscale-quick-toggle).
+## Check the result, not the exit code
+
+A successful exit code means the command was accepted. It doesn't mean traffic is flowing through the exit node yet.
+
+After each action, the extension polls `tailscale status --json` for up to five seconds until the state matches the request. If it never does, you see an error such as "Exit node did not become active", and the toggle doesn't claim something that isn't true.
+
+Two updates can also overlap: a background refresh might start just before you click. Each request takes a number, and a reply is ignored if a newer request has started since. Without that, an old status could overwrite the new one and make the toggle flicker back.
+
+## Errors people can act on
+
+The most common failure is a permissions one, and Tailscale's raw output isn't much help in a small menu. Known cases are translated:
+
+| Tailscale reports | The menu says |
+|---|---|
+| Access denied, or a mention of the operator | Run `sudo tailscale set --operator=$USER` once, then retry |
+| Can't connect to local `tailscaled` | Is the Tailscale service running? |
+| Anything else | The first line of the error |
+
+The pill keeps showing the last known state, with "Error (open menu)" beside it. The full output goes to the system journal. The extension never runs `sudo` itself.
+
+## A small settings window
+
+Preferences are built with GTK 4 and libadwaita. You can type an exit node or accept a detected one, allow access to your local network, connect at login, and set how often the status refreshes.
+
+The exit node field accepts an IP address or a hostname, and it must start with a letter or digit. That rule catches typing mistakes, and it means the value can't be mistaken for another command-line flag.
+
+Hiding the toggle also stops the background polling. An invisible feature shouldn't keep waking your laptop.
+
+## Testing without a tailnet
+
+`TailscaleClient` accepts a replacement for the function that runs commands. The tests pass in a fake that returns prepared JSON, so they cover status parsing, exit-node matching and errors without Tailscale installed. A GitHub Actions workflow runs them along with the schema and packaging checks.
+
+It has been verified on Pop!_OS 24.04 with GNOME 46. Install steps are in the [README](https://github.com/kounelios13/tailscale-quick-toggle).

@@ -4,6 +4,7 @@ title: "Cookies Destroyer: One-Click Origin Wiping in a Zero-Dependency Manifest
 date: 2026-12-17 10:00:00 +0200
 author: "Manos Kounelakis"
 description: "Building a single-purpose Manifest V3 Chrome extension that wipes cookies, localStorage, IndexedDB, service workers, and sessionStorage for the current origin in one gesture."
+project: cookies-destroyer
 tags: [chrome-extension, javascript, manifest-v3, devtools, web]
 ---
 

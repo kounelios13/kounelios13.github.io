@@ -4,6 +4,7 @@ title: "Keeping Remote Media Sessions Alive on Android: Contributing Wake Locks 
 date: 2026-12-18 10:00:00 +0200
 author: "Manos Kounelakis"
 description: "A walkthrough of PR #305 to SFG5453/Orchard: why remote controller sessions dropped when the screen slept on Android, and how wake locks plus targeted reconnect fixed it."
+project: orchard-connect
 tags: [android, kotlin, open-source, media3, networking]
 ---
 

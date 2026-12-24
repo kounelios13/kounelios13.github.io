@@ -29,7 +29,7 @@ I'll be writing about:
 
 ### Getting Started
 
-If you want to set up your own blog like this, check out the [complete guide](https://github.com/kounelios13/github-pages-portfolio-guide) that walks through every step.
+If you want to set up your own blog like this, check out the [complete guide](/github-pages-portfolio-guide.html) that walks through every step.
 
 ---
 
