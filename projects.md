@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Projects"
-description: "Apps, extensions, libraries and one upstream contribution. Each page links to a longer write-up, and to the source where it's public."
+description: "Apps, extensions, libraries and one upstream contribution. Each page links to the source and a longer write-up."
 permalink: /projects/
 ---
 <div class="wrapper">

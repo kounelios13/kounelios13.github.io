@@ -19,7 +19,7 @@ layout: default
           <dt>Links</dt>
           <dd>
             <ul>
-              {% if page.github %}<li><a href="{{ page.github }}">Source on GitHub</a></li>{% else %}<li>The source is private</li>{% endif %}
+              {% if page.github %}<li><a href="{{ page.github }}">Source on GitHub</a></li>{% endif %}
               {% if page.demo %}<li><a href="{{ page.demo }}">Live site</a></li>{% endif %}
               {% for link in page.links %}<li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>{% endfor %}
             </ul>

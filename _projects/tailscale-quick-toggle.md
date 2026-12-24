@@ -6,7 +6,7 @@ platform: "GNOME Shell 46"
 tech: [JavaScript, GJS, GTK 4, libadwaita]
 github: "https://github.com/kounelios13/tailscale-quick-toggle"
 featured: true
-order: 5
+order: 4
 ---
 
 Switching exit nodes from a terminal is fine once. Several times a day, it belongs next to the Wi-Fi and Bluetooth toggles.

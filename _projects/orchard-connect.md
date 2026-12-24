@@ -10,7 +10,7 @@ links:
   - label: "Pull request #305"
     url: "https://github.com/SFG5453/Orchard/pull/305"
 featured: false
-order: 8
+order: 7
 ---
 
 [Orchard](https://sfg545.dev/orchard) plays YouTube Music and Apple Music libraries on Windows, Linux and Android. Its Connect feature lets a phone control playback on another device.
