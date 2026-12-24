@@ -5,9 +5,6 @@ icon: /images/projects/offline-pdf-toolbox.svg
 platform: "Android 12 and later"
 tech: [Flutter, Kotlin, Rust, PDFium, PDFBox]
 github: "https://github.com/kounelios13/offline-pdf-toolbox"
-links:
-  - label: "Specification and audit"
-    url: "https://github.com/kounelios13/toolbox-pdf-designs"
 featured: true
 order: 1
 ---

@@ -89,4 +89,4 @@ Some things aren't finished:
 - `JobExecutionEngine.kt` had passed 2,000 lines when it was reviewed. Splitting it up is deferred.
 - The on-device test run for the final hardening phase was still pending when that report was written.
 
-The architecture decisions, gate reports and review findings are all in the [repository](https://github.com/kounelios13/offline-pdf-toolbox). The planning that came before the code has [its own post]({% post_url 2026-12-24-auditing-a-spec-before-writing-code %}).
+The architecture decisions, gate reports and review findings are all in the [repository](https://github.com/kounelios13/offline-pdf-toolbox).
