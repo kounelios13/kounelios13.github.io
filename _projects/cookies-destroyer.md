@@ -6,7 +6,7 @@ platform: "Chrome 117 and later"
 tech: [JavaScript, Manifest V3]
 github: "https://github.com/kounelios13/cookies-destroyer"
 featured: false
-order: 5
+order: 6
 ---
 
 If you work on login flows, you clear site data all day. This turns that trip through DevTools into one click, one right-click or `Alt+Shift+D`.

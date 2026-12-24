@@ -4,7 +4,7 @@ layout: default
 <div class="wrapper">
   <section class="hero">
     <h1>I build tools that keep working when the network doesn’t.</h1>
-    <p class="lede">I’m Manos Kounelakis, a software engineer in Greece. Lately that has meant a PDF app that can’t go online, a browser extension that replays an API with no backend, and a modem that sends files as sound.</p>
+    <p class="lede">I’m Manos Kounelakis, a senior software engineer in Greece. Lately that has meant a PDF app that can’t go online, a browser extension that replays an API with no backend, and a modem that sends files as sound.</p>
   </section>
 
   {% include signal-player.html caption="“Hi, I’m Manos. This page can talk.” as sent by my acoustic modem. The diagonal is the chirp a receiver locks onto; the dashes are data, six tones at a time." %}

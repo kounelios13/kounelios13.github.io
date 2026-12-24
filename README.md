@@ -91,7 +91,7 @@ description: "Short description for cards"
 icon: /images/projects/project-slug.svg
 platform: "Where it runs"
 tech: [React, TypeScript, Node.js]
-github: "https://github.com/user/repo"
+github: "https://github.com/user/repo" # leave out if the source is private
 demo: "https://demo.url"              # optional
 links:                                # optional
   - label: "Documentation"

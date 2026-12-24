@@ -6,7 +6,7 @@ platform: "GitHub Pages"
 tech: [Jekyll, Liquid, SCSS]
 github: "https://github.com/kounelios13/kounelios13.github.io"
 featured: false
-order: 8
+order: 9
 ---
 
 Every page here is a Markdown file. There is no build pipeline to maintain, no analytics and no third-party request: the font, the audio and the images are all served from this domain.

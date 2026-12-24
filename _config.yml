@@ -1,7 +1,7 @@
 # Site settings
 title: "Manos Kounelakis"
 tagline: "Software that keeps working offline"
-description: "Software engineer in Greece. Projects and write-ups on browser extensions, Android, desktop Linux and audio, most of it built to work without a server."
+description: "Senior software engineer in Greece. Projects and write-ups on browser extensions, Android, desktop Linux and audio, most of it built to work without a server."
 url: "https://kounelios13.github.io"
 baseurl: ""
 lang: en

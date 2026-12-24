@@ -9,7 +9,7 @@ links:
   - label: "Package on NuGet"
     url: "https://www.nuget.org/packages/ClassReflectionKit"
 featured: false
-order: 6
+order: 7
 ---
 
 Generating TypeScript types from C# models shouldn't require building the whole solution first. ClassReflectionKit parses the source text and hands back simple class and property models you can transform.
