@@ -1,28 +1,42 @@
 ---
 layout: default
 ---
-<article class="project-detail">
-  <header class="project-header">
-    <h1 class="project-title">{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="project-description">{{ page.description }}</p>
-    {% endif %}
-    {% if page.tech %}
-      <p class="tech-stack">{{ page.tech | join: ", " }}</p>
-    {% endif %}
-    <div class="project-links">
-      {% if page.github %}
-        <a href="{{ page.github }}" target="_blank" rel="noopener">View Code</a>
-      {% endif %}
-      {% if page.demo %}
-        <a href="{{ page.demo }}" target="_blank" rel="noopener">Live Demo</a>
-      {% endif %}
-      {% if page.url %}
-        <a href="{{ page.url }}" target="_blank" rel="noopener">Website</a>
-      {% endif %}
+<article class="wrapper project">
+  <header class="page-header project-header">
+    {% if page.icon %}<img src="{{ page.icon | relative_url }}" alt="" width="88" height="88">{% endif %}
+    <div>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.description | smartify }}</p>
     </div>
   </header>
-  <div class="project-content">
-    {{ content }}
+  <div class="project-columns">
+    <aside class="project-facts" aria-label="Project facts">
+      <dl>
+        {% if page.role %}<div><dt>My part</dt><dd>{{ page.role }}</dd></div>{% endif %}
+        {% if page.platform %}<div><dt>Runs on</dt><dd>{{ page.platform }}</dd></div>{% endif %}
+        {% if page.tech %}<div><dt>Built with</dt><dd>{{ page.tech | join: ", " }}</dd></div>{% endif %}
+        <div>
+          <dt>Links</dt>
+          <dd>
+            <ul>
+              {% if page.github %}<li><a href="{{ page.github }}">Source on GitHub</a></li>{% endif %}
+              {% if page.demo %}<li><a href="{{ page.demo }}">Live site</a></li>{% endif %}
+              {% for link in page.links %}<li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>{% endfor %}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+    <div class="prose">
+      {{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}
+      {% assign slug = page.slug %}
+      {% assign writeups = site.posts | where: "project", slug %}
+      {% if writeups.size > 0 %}
+        <h2>Read the write-up</h2>
+        <ul>
+          {% for post in writeups %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
   </div>
 </article>

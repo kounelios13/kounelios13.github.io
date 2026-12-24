@@ -1,0 +1,11 @@
+<ul class="post-list">
+  {% for post in include.posts %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      <div>
+        {% assign tag = include.heading | default: "h3" %}<{{ tag }} class="row-title"><a href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a></{{ tag }}>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 | smartify }}</p>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

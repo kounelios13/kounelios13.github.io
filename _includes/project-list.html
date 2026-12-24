@@ -1,0 +1,12 @@
+<ul class="project-list">
+  {% for project in include.projects %}
+    <li class="project-row">
+      <img src="{{ project.icon | relative_url }}" alt="" width="56" height="56" loading="lazy">
+      <div class="project-row-body">
+        {% assign tag = include.heading | default: "h3" %}<{{ tag }} class="row-title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></{{ tag }}>
+        <p>{{ project.description | smartify }}</p>
+      </div>
+      <p class="project-row-tech">{{ project.tech | join: ", " }}</p>
+    </li>
+  {% endfor %}
+</ul>
